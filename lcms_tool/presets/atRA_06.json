@@ -1,0 +1,84 @@
+{
+  "name": "atRA_06",
+  "description": "atRA on ACQUITY water/methanol gradient, 15 min, QTRAP 5500 ESI+. Validated on Oct 2026 data.",
+  "analyte": {
+    "name": "atRA",
+    "molar_mass_g_mol": 300.44,
+    "quantifier": {
+      "q1": 301.0,
+      "q3": 123.0
+    },
+    "qualifier": {
+      "q1": 301.0,
+      "q3": 282.8,
+      "expected_ratio": [
+        0.044,
+        0.055
+      ],
+      "ratio_tolerance": 0.3
+    }
+  },
+  "internal_standard": {
+    "name": "atRA-d5",
+    "quantifier": {
+      "q1": 306.0,
+      "q3": 127.2
+    },
+    "expected": false,
+    "low_fraction": 0.5
+  },
+  "peaks": {
+    "smooth_points": 5,
+    "apex_search_min": [
+      10.17,
+      10.4
+    ],
+    "main_window_rel_min": [
+      -0.09,
+      0.12
+    ],
+    "isomer_window_rel_min": [
+      -0.29,
+      -0.09
+    ],
+    "baseline_flank_min": 0.3,
+    "baseline_method": "median",
+    "is_apex_search_min": [
+      10.1,
+      10.45
+    ]
+  },
+  "calibration": {
+    "mode": "external",
+    "linear_range_ng_ml": [
+      0.25,
+      32
+    ],
+    "weighting": "1/x2",
+    "full_range_model": "loglog_quadratic",
+    "accuracy_limits_pct": [
+      85,
+      115
+    ],
+    "accuracy_limits_lowest_pct": [
+      80,
+      120
+    ],
+    "lod_method": "blank_sd"
+  },
+  "qc": {
+    "carryover_ratio": 100,
+    "carryover_fraction": [
+      0.002,
+      0.0005
+    ],
+    "rt_shift_min": 0.1,
+    "isomer_fraction_flag": 0.1,
+    "saturation_height_cps": 5000000
+  },
+  "classification": {
+    "calibrant_regex": "(\\d+(?:\\.\\d+)?)\\s*ng/ml",
+    "blank_regex": "blank",
+    "is_only_regex": "d5\\s*$"
+  }
+}

@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Raw instrument data and outputs never go in git
+*.wiff
+*.wiff.scan
+*.wiff2
+*.dab
+*.dam
+*.mzML
+data/
+output/
+*_report/
+# Sample tables contain experiment details; keep them out of git
+sample_table*.xlsx
+sample_table*.csv
+build/
+dist/
+*.egg-info/
