@@ -18,3 +18,4 @@ sample_table*.csv
 build/
 dist/
 *.egg-info/
+test_data/

@@ -4,13 +4,16 @@ This tool turns SCIEX Analyst `.wiff` files into concentrations, QC flags and re
 
 The first method preset is `atRA_06` (all-*trans* retinoic acid, QTRAP 5500).
 
-Keep this repository private.
+Raw instrument data and filled sample tables are never stored in this repository.
 
-## Start the tool (Jay)
+## Start the tool
 
-1. Double-click **Start LCMS tool.bat** in this folder.
-2. Your web browser opens the tool. The tool runs only on this PC.
-3. Keep the black window open while you work. Close it when you finish.
+You need Python 3.11 or later (python.org; tick "Add python.exe to PATH" when you install it).
+
+1. Download this repository: click **Code**, then **Download ZIP**. Unzip it.
+2. Double-click **Start LCMS tool.bat** in the folder. The first start installs the tool. This takes a few minutes.
+3. Your web browser opens the tool. The tool runs only on this PC.
+4. Keep the black window open while you work. Close it when you finish.
 
 ## Process a run
 
@@ -74,7 +77,7 @@ The tool calculates cumulative release in ng and in % of the loaded drug. It use
 - Isomer fraction = isomer area / (isomer area + all-*trans* area), on the quantifier.
 - Carry-over: predicted = carry-over fraction x concentration of the previous injection. The fraction is measured from the carry-over blanks in the run when they exist.
 
-## Command line (Alex)
+## Command line
 
 ```
 .venv\Scripts\lcms dump  path\Dataset.wiff --csv out

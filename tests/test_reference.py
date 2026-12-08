@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-DATA = Path(os.environ.get("TEST_DATA_DIR", r"C:\Users\alexanderm\OneDrive - University of Wollongong\Data\LCMS"))
+DATA = Path(os.environ.get("TEST_DATA_DIR", "test_data"))
 OCT = DATA / "2026_10_08 LCMS Mason LCMS atRA" / "Data"
 SEP = DATA / "2026_09_10_Mason LCMS atRA" / "Data"
 pytestmark = pytest.mark.skipif(not (OCT / "Ranges.wiff").exists(), reason="TEST_DATA_DIR not available")
