@@ -85,6 +85,12 @@ def classify(name: str, preset: dict) -> tuple[str, float]:
     return "sample", float("nan")
 
 
+def name_number(name: str) -> float:
+    """First number in a sample name (for example "0.25" or "std 4"). Used only for vials set to calibrant or qc."""
+    m = re.search(r"(\d+(?:\.\d+)?)", name or "")
+    return float(m.group(1)) if m else float("nan")
+
+
 # ---------------------------------------------------------------- main
 def analyse(paths: list[str | Path], settings: Settings, sample_table: pd.DataFrame | None = None,
             runs: list[Run] | None = None) -> Analysis:
@@ -113,6 +119,8 @@ def analyse(paths: list[str | Path], settings: Settings, sample_table: pd.DataFr
             conc = float(meta["nominal_conc_ng_ml"])
         if inj.label in settings.conc_overrides:
             conc = float(settings.conc_overrides[inj.label])
+        if role in ("calibrant", "qc") and pd.isna(conc):
+            conc = name_number(inj.name)
         row = {"order": order, "label": inj.label, "file": Path(inj.file).name, "sample_index": inj.index,
                "acquired": inj.acquired, "name": inj.name, "vial": inj.vial, "method": inj.method.file_name,
                "role": role, "role_source": role_src, "nominal_conc_ng_ml": conc, "time_source": inj.time_source}
@@ -185,7 +193,14 @@ def analyse(paths: list[str | Path], settings: Settings, sample_table: pd.DataFr
         except ValueError as e:
             warnings.append(str(e))
     else:
-        warnings.append("Fewer than 2 calibrants were found. Concentrations are not calculated. Check the roles in the sample table.")
+        nocon = df[(df["role"] == "calibrant") & df["nominal_conc_ng_ml"].isna()]
+        msg = "Fewer than 2 calibrants with a concentration were found. Concentrations are not calculated."
+        if len(nocon):
+            msg += (" These calibrant vials have no concentration: " + ", ".join(f"{r['name']} (vial {r['vial']})" for _, r in nocon.iterrows())
+                    + ". Type the concentration in the nominal_conc_ng_ml column (ng/ml).")
+        else:
+            msg += " Check the roles in the sample table."
+        warnings.append(msg)
 
     # quantify
     mw = an.get("molar_mass_g_mol", np.nan)

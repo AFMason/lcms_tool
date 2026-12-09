@@ -4,7 +4,7 @@ import pandas as pd
 import pytest
 
 from lcms_tool.analysis import calib, experiments, peaks, sampletable
-from lcms_tool.analysis.pipeline import classify, load_preset
+from lcms_tool.analysis.pipeline import classify, load_preset, name_number
 
 
 # ---------------------------------------------------------------- peaks
@@ -147,3 +147,9 @@ def test_encapsulation():
     assert abs(v["loading_wt_pct_alltrans"].iloc[0] - 0.1) < 1e-9
     assert abs(v["ee_pct_alltrans"].iloc[0] - 10.0) < 1e-9
     assert abs(s["ee_pct_total_mean"].iloc[0] - 11.0) < 1e-9
+
+
+@pytest.mark.parametrize("name,conc", [("0.25", 0.25), ("std 4", 4.0), ("64", 64.0), ("blank", None)])
+def test_name_number_for_table_calibrants(name, conc):
+    v = name_number(name)
+    assert (np.isnan(v) if conc is None else v == conc)
